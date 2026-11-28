@@ -88,5 +88,240 @@
 })();
 
 </script>
+   <style>
+
+  #intro-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    background:
+
+      radial-gradient(circle at center, rgba(255,215,120,0.08) 0%, rgba(0,0,0,0) 45%),
+
+      linear-gradient(180deg, #050505 0%, #0b0b0b 45%, #121212 100%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    transition: opacity 1.4s ease, visibility 1.4s ease;
+
+  }
+
+  #intro-overlay.fade-out {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+  }
+
+  .intro-content {
+
+    text-align: center;
+
+    padding: 24px;
+
+    color: #f7e7b0;
+
+    animation: introRise 1.8s ease forwards;
+
+    opacity: 0;
+
+    transform: translateY(18px);
+
+  }
+
+  .intro-title {
+
+    font-size: clamp(30px, 7vw, 56px);
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 14px;
+
+    color: #f8df8b;
+
+    text-shadow:
+
+      0 0 10px rgba(255, 215, 100, 0.35),
+
+      0 0 24px rgba(255, 215, 100, 0.18);
+
+  }
+
+  .intro-subtitle {
+
+    font-size: clamp(15px, 3.8vw, 22px);
+
+    line-height: 1.8;
+
+    color: rgba(255, 244, 214, 0.92);
+
+    letter-spacing: 1px;
+
+  }
+
+  .intro-stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+  }
+
+  .intro-stars span {
+
+    position: absolute;
+
+    width: 3px;
+
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 225, 140, 0.9);
+
+    box-shadow: 0 0 10px rgba(255, 215, 120, 0.75);
+
+    animation: twinkle 2.8s ease-in-out infinite;
+
+  }
+
+  .intro-stars span:nth-child(1) { top: 18%; left: 16%; animation-delay: 0s; }
+
+  .intro-stars span:nth-child(2) { top: 26%; left: 72%; animation-delay: 0.6s; }
+
+  .intro-stars span:nth-child(3) { top: 38%; left: 30%; animation-delay: 1.2s; }
+
+  .intro-stars span:nth-child(4) { top: 58%; left: 78%; animation-delay: 0.9s; }
+
+  .intro-stars span:nth-child(5) { top: 68%; left: 20%; animation-delay: 1.5s; }
+
+  .intro-stars span:nth-child(6) { top: 74%; left: 60%; animation-delay: 0.3s; }
+
+  @keyframes introRise {
+
+    0% {
+
+      opacity: 0;
+
+      transform: translateY(18px) scale(0.98);
+
+    }
+
+    100% {
+
+      opacity: 1;
+
+      transform: translateY(0) scale(1);
+
+    }
+
+  }
+
+  @keyframes twinkle {
+
+    0%, 100% {
+
+      opacity: 0.25;
+
+      transform: scale(0.9);
+
+    }
+
+    50% {
+
+      opacity: 1;
+
+      transform: scale(1.45);
+
+    }
+
+  }
+
+</style>
+
+<div id="intro-overlay">
+
+  <div class="intro-stars">
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+  </div>
+
+  <div class="intro-content">
+
+    <div class="intro-title">Christmas 2026</div>
+
+    <div class="intro-subtitle">
+
+      星光与美好，缓缓降临<br>
+
+      愿所有美好如期而至，愿所念之人平安喜乐
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  (function () {
+
+    const overlay = document.getElementById("intro-overlay");
+
+    if (!overlay) return;
+
+    const isLite = new URLSearchParams(window.location.search).has("lite");
+
+    const showTime = isLite ? 2200 : 3600;
+
+    window.addEventListener("load", function () {
+
+      setTimeout(function () {
+
+        overlay.classList.add("fade-out");
+
+        setTimeout(function () {
+
+          overlay.remove();
+
+        }, 1500);
+
+      }, showTime);
+
+    });
+
+  })();
+
+</script> 
   </body>
 </html>
