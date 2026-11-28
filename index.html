@@ -39,5 +39,54 @@
   </head>
   <body>
     <div id="root"></div>
+    
+
+<script>
+
+(function () {
+
+  const blessing = "愿所有美好如期而至，愿所念之人平安喜乐。";
+
+  const root = document.getElementById("root");
+
+  function updateGreeting() {
+
+    const walker = document.createTreeWalker(
+
+      root, NodeFilter.SHOW_TEXT
+
+    );
+
+    let node;
+
+    while ((node = walker.nextNode())) {
+
+      if (node.nodeValue.includes("璀璨圣诞树") &&
+
+          node.nodeValue.includes("心愿")) {
+
+        node.nodeValue = blessing;
+
+      }
+
+    }
+
+  }
+
+  new MutationObserver(updateGreeting).observe(root, {
+
+    childList: true,
+
+    subtree: true,
+
+    characterData: true
+
+  });
+
+  updateGreeting();
+
+})();
+
+</script>
   </body>
 </html>
