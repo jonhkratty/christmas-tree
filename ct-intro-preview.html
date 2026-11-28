@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas2026·星光美好</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; overflow: hidden; background-color: #070b18; font-family: 'Noto Serif SC', 'Playfair Display', serif; }
+    canvas { touch-action: none; }
+    .font-display { font-family: 'Playfair Display', 'Noto Serif SC', serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,217,138,0.35); border-radius: 2px; }
+    @keyframes shimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    .shimmer { animation: shimmer 3s ease-in-out infinite; }
+    @keyframes snowfall-gradient { 0% { background-position: 0% 0%; } 100% { background-position: 0% 200%; } }
+  </style>
+  <script type="module" crossorigin src="./assets/nbaa.js?diagnostic=20261128a"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BeE7YxDE.css">
+  <style>
+    #ct-intro-preview { position:fixed; inset:0; z-index:2147483000; display:grid; place-items:center; box-sizing:border-box; padding:24px; text-align:center; background:radial-gradient(ellipse at 50% 44%,#302416 0%,#0d101a 46%,#05060b 82%); color:#ffe3a3; animation:ct-intro-exit .8s 3.2s both; }
+    #ct-intro-preview[hidden] { display:none !important; }
+    #ct-intro-preview .ct-stars { position:absolute; inset:0; overflow:hidden; pointer-events:none; background-image:radial-gradient(circle,#ffdf95 1px,transparent 2px),radial-gradient(circle,#d5b16d 1px,transparent 2px); background-size:91px 113px,157px 139px; background-position:12px 21px,45px 65px; opacity:.35; }
+    #ct-intro-preview .ct-content { position:relative; max-width:560px; animation:ct-intro-enter 1.2s ease-out both; }
+    #ct-intro-preview .ct-kicker { font: 12px/1.5 Georgia,serif; letter-spacing:.26em; color:#cbb184; }
+    #ct-intro-preview h1 { font:italic 500 clamp(36px,8vw,66px)/1.12 Georgia,serif; color:#ffe1a0; margin:18px 0 20px; text-shadow:0 0 20px #ba813b55; }
+    #ct-intro-preview p { font-size:clamp(15px,3.8vw,20px); line-height:1.9; color:#f2e8d2; margin:0; }
+    #ct-intro-preview button { position:absolute; bottom:max(28px,env(safe-area-inset-bottom)); right:24px; padding:10px 18px; border:1px solid #bd9e69; border-radius:24px; background:#15141c; color:#f6dfb4; font:14px system-ui; cursor:pointer; }
+    @keyframes ct-intro-enter { from {opacity:0; transform:translateY(10px)} to {opacity:1; transform:translateY(0)} }
+    @keyframes ct-intro-exit { from {opacity:1;visibility:visible} to {opacity:0;visibility:hidden;pointer-events:none} }
+    @media(prefers-reduced-motion:reduce) { #ct-intro-preview {display:none} #ct-intro-preview .ct-content {animation:none} }
+    #ct-preview-error {position:fixed;left:12px;right:12px;bottom:16px;z-index:2147483001;padding:12px;color:#f7e3b0;background:#141824;border:1px solid #b89960;border-radius:10px;font:14px/1.6 system-ui;}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    (function () {
+      const blessing = "愿所有美好如期而至，愿所念之人平安喜乐。";
+      const root = document.getElementById("root");
+      function updateGreeting() {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue.includes("璀璨圣诞树") && node.nodeValue.includes("心愿")) {
+            node.nodeValue = blessing;
+          }
+        }
+      }
+      new MutationObserver(updateGreeting).observe(root, {childList: true, subtree: true, characterData: true});
+      updateGreeting();
+    })();
+  </script>
+  <section id="ct-intro-preview" aria-label="圣诞开场">
+    <div class="ct-stars" aria-hidden="true"></div>
+    <div class="ct-content"><div class="ct-kicker">CHRISTMAS · 2026</div><h1>Christmas With You</h1><p>世界上有许多美好的事物，<br>而我最想珍藏的，是与你在一起的时光。</p></div>
+    <button type="button" id="ct-skip">跳过开场 ›</button>
+  </section>
+  <div id="ct-preview-error" role="status" hidden>圣诞树尚未成功启动。<a href="./ct-check.html" style="color:inherit;text-decoration:underline">打开故障诊断</a></div>
+  <script>
+    (() => {
+      const intro = document.getElementById('ct-intro-preview');
+      const close = () => { intro.hidden = true; intro.remove(); };
+      document.getElementById('ct-skip').addEventListener('click', close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      setTimeout(close, 4300);
+      if (new URLSearchParams(location.search).has('nointro') || matchMedia('(prefers-reduced-motion: reduce)').matches) close();
+      const root = document.getElementById('root');
+      const warning = document.getElementById('ct-preview-error');
+      const observer = new MutationObserver(() => { if (root.querySelector('canvas')) { warning.hidden = true; observer.disconnect(); } });
+      observer.observe(root, {childList:true,subtree:true});
+      setTimeout(() => { if (!root.querySelector('canvas')) warning.hidden = false; else observer.disconnect(); }, 12000);
+    })();
+  </script>
+</body>
+</html>
